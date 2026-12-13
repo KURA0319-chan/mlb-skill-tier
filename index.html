@@ -136,7 +136,7 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(24
 </head>
 <body data-tab="ranking">
 <header class="top"><div class="top-in">
-  <div class="brand"><div class="logo">⚾</div><div><h1>勁旅對決・技能天梯</h1><p><span id="cnt-total">203</span> 招全技能核心有效點數與球卡畢業診斷</p></div></div>
+  <div class="brand"><div class="logo">⚾</div><div><h1>勁旅對決・技能天梯</h1><p><span id="cnt-total">206</span> 招全技能核心有效點數與球卡畢業診斷</p></div></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="ranking" aria-selected="true" onclick="switchTab('ranking')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>技能天梯</button>
     <button class="tab" role="tab" data-tab="evaluator" aria-selected="false" onclick="switchTab('evaluator')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m9 12 2 2 4-4"/></svg>球卡診斷</button>
@@ -156,8 +156,8 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(24
       </div>
     </div>
     <div class="chips" id="catChips">
-      <button class="chip on" data-cat="ALL">全部<small id="cnt-all">203</small></button>
-      <button class="chip" data-cat="HOF">HOF 黑技<small id="cnt-hof">49</small></button>
+      <button class="chip on" data-cat="ALL">全部<small id="cnt-all">206</small></button>
+      <button class="chip" data-cat="HOF">HOF 黑技<small id="cnt-hof">52</small></button>
       <button class="chip" data-cat="Moment">Moment 綠技<small id="cnt-moment">48</small></button>
       <button class="chip" data-cat="GENERAL">一般技能</button>
       <button class="chip" data-cat="Gold">黃金<small id="cnt-gold">77</small></button>
@@ -221,8 +221,9 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(24
 // 公式：打者 = 力×2 + 準×1 + 選×0.4 + 耐×0.25 + 跑×0.1 + 守×0.1 | 投手 = 威×2 + 變×1 + 控×0.4 + 速×0.25 + 體×0.25(限SP) + 守×0.1 (扣對手能力完全對稱，乘上排位真實覆蓋率)
 // 選填欄位：posFallback = 守位/輪值違規後的點數；orderFallback = 棒次違規後的點數；orderLoss = 棒次違規損失的點數 (可與守位違規疊加)。未填則套用引擎預設倍率
 const skillsDB = [
-  // ==================== 1. HOF 名人堂打者黑技 (25招：範圍 14.0 ~ 71.2 點) ====================
+  // ==================== 1. HOF 名人堂打者黑技 (26招：範圍 14.0 ~ 71.5 點) ====================
   // --- Tier S+ (31.0 ~ 44.0 點) ---
+  { name: "庫拉索小子", cat: "HOF", type: "打者", baseScore: 71.5, posFallback: 36.5, hardRuleText: "🔴 硬性限定：CF (中外野手)", softRecText: "🟢 CF 前2打席狂暴 +30 力準選 (全場平均 71.5 點 / 非CF僅 36.5 點)", posRule: "CF_ONLY", orderRule: "ANY", desc: "配置於 CF 時常駐力量、準確、選球、守備 +10；第 1、2 打席力準選耐額外 +20（前兩打席合計暴增 +30）。中外野手專屬 T0 核武，開局搶分破壞力冠絕全遊戲。" },
   { name: "偉大存在", cat: "HOF", type: "打者", baseScore: 71.2, hardRuleText: "🔴 數值門檻：基本跑壘+守備 ≥ 165", softRecText: "🟢 達標者有效核心 71.2 點 (未達155僅 27.0 點)", posRule: "ANY", orderRule: "ANY", desc: "常駐降低對手球威、變化各 9；基本跑壘＋守備達 155 時力準選 +8，達 165 時額外 +5（合計 +13）。高跑守球員專屬，達標即 100% 常駐的全遊戲最高戰力神技。" },
   { name: "BIG HURT", cat: "HOF", type: "打者", baseScore: 70.3, posFallback: 29.2, hardRuleText: "🔴 硬性限定：DH (指定打擊)", softRecText: "建議 3~5 棒 (DH 滿載 70.3 點 / 非DH常駐 29.2 點)", posRule: "DH_ONLY", orderRule: "ANY", desc: "常駐降低對手球威、變化、控球、球速各 8；以 DH 出賽時額外再扣 11（四圍合計暴扣 19）。指定打擊唯一無條件 T0 霸主，能徹底瓦解敵方投手的壓制力。" },
   { name: "CHIPPER", cat: "HOF", type: "打者", baseScore: 60.2, orderFallback: 45.2, hardRuleText: "🔴 硬性限定：第 3 棒 ＋ 左右開弓", softRecText: "全守位通用 (左右開弓3棒 60.2 點 / 單側打者 42.2 點)", posRule: "ANY", orderRule: "3", desc: "常駐力量、準確、選球 +8；左右開弓打者降低對手球威、變化 6；以第 3 棒出賽時對手威變額外再扣 5（合計扣 11）。左右開弓排第 3 棒可 100% 全程吃滿。" },
@@ -255,14 +256,16 @@ const skillsDB = [
   { name: "扭轉局勢者", cat: "HOF", type: "打者", baseScore: 26.9, hardRuleText: "", softRecText: "⚠️無人在壘時保底 21.9 點 (有跑者 30.3~40.1 點)", posRule: "ANY", orderRule: "ANY", desc: "常駐降低對手威變速控 6；壘上有跑者時準選 +6，三壘有人時力準耐額外 +3。無人在壘時自身完全 0 加成，首名打者上場時火力疲軟。" },
   { name: "強力打擊者", cat: "HOF", type: "打者", baseScore: 14.0, hardRuleText: "", softRecText: "🚨排位地雷：常駐保底僅 11.0 點！", posRule: "ANY", orderRule: "ANY", desc: "常駐僅降低對手威變速控 3；擊中好球力量 +5，拉打時力量 +10、推打時準確 +10。手動打擊神技，但排位賽自動模擬極難觸發拉推打加成，實戰形同半白板。" },
 
-  // ==================== 2. HOF 名人堂投手黑技 (24招：範圍 18.2 ~ 73.8 點) ====================
+  // ==================== 2. HOF 名人堂投手黑技 (26招：範圍 18.2 ~ 73.8 點) ====================
   // --- Tier S+ (31.0 ~ 42.0 點) ---
   { name: "主席", cat: "HOF", type: "投手", baseScore: 73.8, hardRuleText: "", softRecText: "🟢 全投手定位通用 (排位常駐高達 73.8 點！)", posRule: "P_ALL", orderRule: "ANY", desc: "常駐球威、變化 +9；排名戰與錦標賽中無條件全能力 +12（球威、變化合計暴增 +21）。不挑定位、零觸發條件，排位賽實戰第一真神。" },
   { name: "王牌專家 (投)", cat: "HOF", type: "投手", baseScore: 65.0, hardRuleText: "", softRecText: "🟢 無課越級第一神技 (越級滿載 71.1 點 / 常駐 27.3 點)", posRule: "P_ALL", orderRule: "ANY", desc: "常駐全能力 +7；對手打者 OVR 高於自身時，威速變控額外 +12（威變合計 +19）。無課越級壓制課長高 OVR 打線的 T0 核武，練滿頂卡遇弱打則僅剩常駐效果。" },
   { name: "BIG UNIT", cat: "HOF", type: "投手", baseScore: 60.6, posFallback: 26.3, hardRuleText: "🔴 硬性限定：先發 (SP) 且需為左投", softRecText: "先發左投專屬 54.0 ~ 65.0 點 (牛棚僅剩常駐 26.3 點)", posRule: "SP_ALL", orderRule: "ANY", desc: "常駐全能力 +7；以左投先發上場時降低打者力準選耐 7，遇左打者時額外再扣 3（合計扣 10）。左投先發專屬大魔王，攻防壓制力極高。" },
-  { name: "終極王者", cat: "HOF", type: "投手", baseScore: 54.0, posFallback: 18.0, hardRuleText: "🔴 局數特性：第 8 局後爆發 (CP/RP1 滿載)", softRecText: "🟢 CP/RP1 滿載 54.0 點 (SP 撐局折算 25.2 點 / RP3~5 18.0 點)", posRule: "P_ALL", orderRule: "ANY", desc: "常駐降低打者力準 6；第 8 局之後球威、變化、控球 +6，且打者力準額外 -5（力準合計暴扣 11）。終結者與佈局投手的關門神技；目前 HOF 投手皆為先發，先發前 7 局僅有常駐扣防、撐到第 8 局才會爆發。" },
+  { name: "終極王者", cat: "HOF", type: "投手", baseScore: 54.0, posFallback: 18.0, hardRuleText: "🔴 局數特性：第 8 局後爆發 (CP/RP1 滿載)", softRecText: "🟢 CP/RP1 滿載 54.0 點 (SP 撐局折算 25.2 點 / RP3~5 18.0 點)", posRule: "P_ALL", orderRule: "ANY", desc: "常駐降低打者力準 6；第 8 局之後球威、變化、控球 +6，且打者力準額外 -5（力準合計暴扣 11）。終結者（CP）與佈局投手的關門第一神技，若裝在先發投手身上前 7 局僅有常駐扣防、撐到第 8 局才會爆發。" },
 
   // --- Tier S (26.0 ~ 30.9 點) ---
+  { name: "HOOT", cat: "HOF", type: "投手", baseScore: 49.3, hardRuleText: "🔴 屬性門檻：自身球速需 > 打者耐心", softRecText: "🟢 火球男全定位通用 (球速達標 53.8 點 / 未達標保底 23.8 點)", posRule: "P_ALL", orderRule: "ANY", desc: "常駐降低打者力量、準確、選球 7；自身球速高於打者耐心時，球威、變化額外 +10。不挑先發或後援定位的穩定扣防神技，養成時務必強化球速以確保觸發第二段加成。" },
+  { name: "八字鬍英雄", cat: "HOF", type: "投手", baseScore: 46.5, posFallback: 30.0, hardRuleText: "🔴 硬性限定：終結者 (CP)", softRecText: "🟢 CP 單兵 33.0 點 ＋ 第6局起全隊投打雙光環 (加權 46.5 點 / 非CP僅 30.0 點)", posRule: "CP_ONLY", orderRule: "ANY", desc: "常駐球威、變化 +10；配置於 CP 時，第 6 局起全隊登錄投手威變 +1、打者力準 +1（無法與相同技能重複套用）。兼顧關門戰力與中後盤全隊投打增幅的 CP 必備光環神技。" },
   { name: "信賴先發", cat: "HOF", type: "投手", baseScore: 42.0, posFallback: 18.0, hardRuleText: "🔴 硬性限定：第 3、4 號先發 (SP3~4)", softRecText: "3~4號先發滿載 42.0 點 (其他定位僅 18.0 點)", posRule: "SP34", orderRule: "ANY", desc: "常駐降低打者力準 6；配置於第 3、4 號先發時球威、變化 +6，且打者準確額外 -6（準確合計 -12）。3、4 號先發 100% 全程常駐的頂級專武。" },
   { name: "300勝投手", cat: "HOF", type: "投手", baseScore: 41.7, posFallback: 9.0, hardRuleText: "🔴 硬性限定：第 1 號先發 (SP1)", softRecText: "1號先發滿載 41.7 點 (2~5號先發與牛棚僅 9.0 點)", posRule: "SP1", orderRule: "ANY", desc: "常駐球威、變化 +3；以第 1 號先發登板至第 7 局為止降低打者力準 9，平手或領先時額外再扣 3（合計暴扣 12）。1 號王牌先發專屬的強勢壓制技。" },
   { name: "消防員", cat: "HOF", type: "投手", baseScore: 42.9, hardRuleText: "🔴 戰術限定：後援 RP / CP (僅維持6名打者)", softRecText: "🟢 牛棚前6打者滿載 42.9 點 (⚠️先發6打者後退化為 27.6 點)", posRule: "P_ALL", orderRule: "ANY", desc: "常駐威變控速 +6，並依威變 2% 額外提升變化；上場後前 6 名打者期間降低打者力準 6。牛棚後援 1～2 局能全程吃滿扣防，若放先發投完前 6 人後會失去扣防。" },
@@ -508,6 +511,7 @@ const POS_RULES = {
   DH_ONLY:  { ok: p => p === "DH", okNote: "★ 符合 DH 專屬條件 (滿載點數)", badNote: "❌ 非 DH 失去專屬加成" },
   NO_DH:    { ok: p => p !== "DH", okNote: "★ 符合非 DH 野手條件", badNote: "❌ 放 DH 失去非DH力準加成" },
   "2B_ONLY":{ ok: p => p === "2B", okNote: "★ 符合 2B 專屬守位", badNote: "❌ 非 2B 損失守位力準加成" },
+  CF_ONLY:  { ok: p => p === "CF", okNote: "★ 符合 CF 專屬守位 (滿載點數)", badNote: "❌ 非 CF 失去守位+10加成" },
   LF_RF:    { ok: p => p === "LF" || p === "RF", okNote: "★ 符合 LF/RF 專屬守位 (滿載點數)", badNote: "❌ 非 LF/RF 僅剩常駐點數" },
   MID_ONLY: { ok: p => MID_POSITIONS.includes(p), okNote: "★ 符合中線專屬守位", badNote: "❌ 非中線(C/2B/SS/CF)僅剩常駐扣防點數" },
   C_ONLY:   { ok: p => p === "C", okNote: "★ 符合捕手專屬守位 (全隊光環生效)", badNote: "❌ 非捕手無全隊投手光環" },
