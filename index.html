@@ -136,7 +136,7 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(24
 </head>
 <body data-tab="ranking">
 <header class="top"><div class="top-in">
-  <div class="brand"><div class="logo">⚾</div><div><h1>勁旅對決・技能天梯</h1><p><span id="cnt-total">207</span> 招全技能核心有效點數與球卡畢業診斷</p></div></div>
+  <div class="brand"><div class="logo">⚾</div><div><h1>勁旅對決・技能天梯</h1><p><span id="cnt-total">208</span> 招全技能核心有效點數與球卡畢業診斷</p></div></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="ranking" aria-selected="true" onclick="switchTab('ranking')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>技能天梯</button>
     <button class="tab" role="tab" data-tab="evaluator" aria-selected="false" onclick="switchTab('evaluator')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m9 12 2 2 4-4"/></svg>球卡診斷</button>
@@ -156,9 +156,9 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(24
       </div>
     </div>
     <div class="chips" id="catChips">
-      <button class="chip on" data-cat="ALL">全部<small id="cnt-all">207</small></button>
+      <button class="chip on" data-cat="ALL">全部<small id="cnt-all">208</small></button>
       <button class="chip" data-cat="HOF">HOF 黑技<small id="cnt-hof">52</small></button>
-      <button class="chip" data-cat="Moment">Moment 綠技<small id="cnt-moment">49</small></button>
+      <button class="chip" data-cat="Moment">Moment 綠技<small id="cnt-moment">50</small></button>
       <button class="chip" data-cat="GENERAL">一般技能</button>
       <button class="chip" data-cat="Gold">黃金<small id="cnt-gold">77</small></button>
       <button class="chip" data-cat="Silver">白銀<small id="cnt-silver">9</small></button>
@@ -291,7 +291,7 @@ const skillsDB = [
   { name: "火星塞", cat: "HOF", type: "投手", baseScore: 18.2, hardRuleText: "", softRecText: "⚠️前棒非三振時常駐僅 14.0 點 (三振後下棒 35.0 點)", posRule: "P_ALL", orderRule: "ANY", desc: "常駐降低打者力準 4，並依球威 2% 提升變化；前一名打者被三振時，下一棒打者力準額外 -7。若前棒為滾地或飛球出局則無法觸發額外扣防，連動條件嚴苛。" },
   { name: "蝴蝶球大師", cat: "HOF", type: "投手", baseScore: 21.2, hardRuleText: "🔴 球種陷阱：常駐倒扣球威4！", softRecText: "🚨投速球時僅 6.0 點且倒扣球威，極易挨轟", posRule: "P_ALL", orderRule: "ANY", desc: "常駐變化 +14，但倒扣自身球威 4；僅在投出變化球時降低打者力準選 9。排位賽 AI 配出速球時不僅 0 扣防還倒扣球威，極易挨轟，非蝴蝶球投手慎用。" },
 
-  // ==================== 3. Moment 專屬綠技 - 打者 (23招：範圍 12.6 ~ 61.2 點) ====================
+  // ==================== 3. Moment 專屬綠技 - 打者 (24招：範圍 12.6 ~ 61.2 點) ====================
   // --- Tier S+ (26.0 ~ 36.0 點) ---
   { name: "BORN TO HIT", cat: "Moment", type: "打者", baseScore: 61.2, posFallback: 40.8, hardRuleText: "🔴 硬性限定：DH (指定打擊)", softRecText: "DH 專屬滿載 61.2 點 (非DH為 40.8 點)", posRule: "DH_ONLY", orderRule: "ANY", desc: "力量＋準確高於跑壘＋守備時，常駐力準選 +12；以 DH 出賽時力準選額外 +6（合計暴增 +18）。指定打擊專屬的數值怪獸，實戰強度媲美 HOF 黑技。" },
   { name: "進攻領袖", cat: "Moment", type: "打者", baseScore: 54.3, hardRuleText: "", softRecText: "🟢 全位置/全棒次通用 (常駐扣威變10 + 前4打席爆發 54.3 點)", posRule: "ANY", orderRule: "ANY", desc: "常駐降低對手球威、變化 10；上場前 4 個打席力準選耐大幅提升。兼具頂級常駐扣防與前 4 打席高爆發，Moment 打者通用第一神技。" },
@@ -316,6 +316,7 @@ const skillsDB = [
   { name: "指揮官", cat: "Moment", type: "打者", baseScore: 24.3, posFallback: 19.3, hardRuleText: "🔴 硬性限定：C (捕手專屬光環)", softRecText: "單兵 19.3 點 ＋ 投手威+2變+1光環", posRule: "C_ONLY", orderRule: "ANY", desc: "自身常駐全能力 +5；以捕手出賽時，登板投手球威 +2、變化 +1。捕手專屬的全隊投手輔助光環技，但打者個人火力加成偏低。" },
   { name: "2025年度表現 (打)", cat: "Moment", type: "打者", baseScore: 30.6, hardRuleText: "", softRecText: "常駐全能力+7達 27.0 點 (有跑者時 36.0 點)", posRule: "ANY", orderRule: "ANY", desc: "常駐全能力 +7；壘上有跑者時降低對手球威、變化 3。無人在壘時無扣防效果，屬中規中矩的過渡型綠技。" },
   { name: "傳奇球員 (打)", cat: "Moment", type: "打者", baseScore: 18.7, hardRuleText: "", softRecText: "排位客場常駐僅 18.3 點", posRule: "ANY", orderRule: "ANY", desc: "常駐力準選耐 +5；主場比賽時額外 +1。排位賽主動進攻為客場吃不到主場加成，且無扣防效果，僅供過渡。" },
+  { name: "重砲手", cat: "Moment", type: "打者", baseScore: 18.0, hardRuleText: "", softRecText: "常駐保底 17.0 點 (打擊時機良好時力量+2 = 綜合 18.0 點)", posRule: "ANY", orderRule: "ANY", desc: "常駐力量、準確、選球能力值 +5；打擊時機良好時，力量能力值額外 +2。無條件限制的穩健型純數值綠技，但缺乏扣防效果，在 Moment 技能中強度偏低，主要作為初期或過渡期使用。" },
   { name: "資深球員 (打)", cat: "Moment", type: "打者", baseScore: 16.1, hardRuleText: "", softRecText: "常駐僅 14.6 點 (領先時 21.9 點)", posRule: "ANY", orderRule: "ANY", desc: "常駐力準選耐 +4；領先時額外 +2。常駐數值偏低，且在經常平手或落後的越級環境中難以觸發領先加成。" },
   { name: "BIG BATS", cat: "Moment", type: "打者", baseScore: 14.0, hardRuleText: "", softRecText: "⚠️常駐保底僅 9.0 點", posRule: "ANY", orderRule: "ANY", desc: "常駐力準 +3；對手 OVR 較低時力準 +5；擊球時機良好時力量 +10、準確 +5。越級挑戰時吃不到低 OVR 加成，且時機良好在自動模擬覆蓋率極低。" },
   { name: "FLASHBACK (打)", cat: "Moment", type: "打者", baseScore: 12.6, hardRuleText: "", softRecText: "⚠️無人在壘時僅 7.7 點", posRule: "ANY", orderRule: "ANY", desc: "常駐全能力 +2；有跑者時力準耐 +3，每多 1 名跑者再 +3。無人在壘時僅有全能力 +2，首名打者上場形同白板。" },
