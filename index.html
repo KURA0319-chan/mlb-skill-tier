@@ -136,7 +136,7 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(24
 </head>
 <body data-tab="ranking">
 <header class="top"><div class="top-in">
-  <div class="brand"><div class="logo">⚾</div><div><h1>勁旅對決・技能天梯</h1><p><span id="cnt-total">206</span> 招全技能核心有效點數與球卡畢業診斷</p></div></div>
+  <div class="brand"><div class="logo">⚾</div><div><h1>勁旅對決・技能天梯</h1><p><span id="cnt-total">207</span> 招全技能核心有效點數與球卡畢業診斷</p></div></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="ranking" aria-selected="true" onclick="switchTab('ranking')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>技能天梯</button>
     <button class="tab" role="tab" data-tab="evaluator" aria-selected="false" onclick="switchTab('evaluator')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m9 12 2 2 4-4"/></svg>球卡診斷</button>
@@ -156,9 +156,9 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(24
       </div>
     </div>
     <div class="chips" id="catChips">
-      <button class="chip on" data-cat="ALL">全部<small id="cnt-all">206</small></button>
+      <button class="chip on" data-cat="ALL">全部<small id="cnt-all">207</small></button>
       <button class="chip" data-cat="HOF">HOF 黑技<small id="cnt-hof">52</small></button>
-      <button class="chip" data-cat="Moment">Moment 綠技<small id="cnt-moment">48</small></button>
+      <button class="chip" data-cat="Moment">Moment 綠技<small id="cnt-moment">49</small></button>
       <button class="chip" data-cat="GENERAL">一般技能</button>
       <button class="chip" data-cat="Gold">黃金<small id="cnt-gold">77</small></button>
       <button class="chip" data-cat="Silver">白銀<small id="cnt-silver">9</small></button>
@@ -323,8 +323,9 @@ const skillsDB = [
   { name: "WAR Leader (打)", cat: "Moment", type: "打者", baseScore: 48.6, hardRuleText: "", softRecText: "🟢 全位置/全棒次通用 (100%常駐高達 48.6 點)", posRule: "ANY", orderRule: "ANY", desc: "無條件常駐力量、準確、選球 +9，並常駐降低對手球威、變化 6。完全不挑守位與棒次、無打席與球數限制，100% 全程滿載的 Moment 通用第一真神。" },
   { name: "2026年度表現三人組 (打)", cat: "Moment", type: "打者", baseScore: 38.5, hardRuleText: "🔴 模式限定：額外+10 僅聯賽/即時對戰生效", softRecText: "⚠️排位賽僅有常駐全能力+10 (常駐 38.5 點無扣防)", posRule: "ANY", orderRule: "ANY", desc: "無條件常駐全能力 +10；注意第二段額外全能力 +10 僅限聯賽與即時對戰生效，排位賽不觸發且無扣防效果，實戰屬於穩健型 S 級純數值綠技。" },
 
-  // ==================== 4. Moment 專屬綠技 - 投手 (25招：範圍 12.4 ~ 63.5 點) ====================
+  // ==================== 4. Moment 專屬綠技 - 投手 (26招：範圍 12.4 ~ 63.5 點) ====================
   // --- Tier S+ (26.0 ~ 34.0 點) ---
+  { name: "長中繼投手", cat: "Moment", type: "投手", baseScore: 61.8, hardRuleText: "🔴 登板順位：作為球隊第 2 位投手登場時額外爆發", softRecText: "🟢 RP2 / RP3~5 接替先發最強 T0 綠技 (滿載高達 72.6 點 / 綜合 61.8 點)", posRule: "P_ALL", orderRule: "ANY", desc: "常駐降低打者力量、準確、選球 9；平手或落後時球威、變化 +8；作為球隊第 2 位投手（首位接替先發）登場時球威、變化額外 +6。常駐扣防極高，最適合放在中繼 2～5 號接替先發登板。" },
   { name: "大師", cat: "Moment", type: "投手", baseScore: 60.3, posFallback: 41.3, hardRuleText: "🔴 硬性限定：先發投手 (SP1~SP5)", softRecText: "先發專屬滿載 60.3 點 (常駐扣全能力11 + 逐出局疊威變)", posRule: "SP_ALL", orderRule: "ANY", desc: "常駐降低打者全能力 11；作為先發投手每累積 1 個出局數，球威、變化 +1（最高疊加至 +12）。先發專屬 T0 大魔王，常駐暴扣 11 點且越投越強。" },
   { name: "強力投手", cat: "Moment", type: "投手", baseScore: 59.1, hardRuleText: "🔴 屬性門檻：自身球速需 > 打者耐力", softRecText: "🟢 球速達標高達 64.0 點 (未達標常駐 30.0 點)", posRule: "P_ALL", orderRule: "ANY", desc: "常駐球威、變化 +10；自身球速高於打者耐力時，降低打者力準選 10。全定位通用的 T0 真神，養成時務必強化球速以確保壓過對手耐力。" },
   { name: "最後防線", cat: "Moment", type: "投手", baseScore: 63.5, posFallback: 32.9, hardRuleText: "🔴 硬性限定：終結者 (CP)", softRecText: "CP 第9局高達 63.5 點 (SP/RP僅 32.9 點)", posRule: "CP_ONLY", orderRule: "ANY", desc: "常駐速變威控 +9；以終結者（CP）於第 9 局登板時，降低打者力準選 9。終結者第 9 局關門高達 63.5 點有效戰力的 T0 畢業首選。" },
@@ -529,6 +530,12 @@ const POS_RULES = {
 // ==================== 投手局數 / 光環工具人：依先發、後援番號動態調整點數 ====================
 // when: "starter" | "reliever" | 指定番號 | 番號陣列；type: penalty(硬性損失) / soft(軟性提醒) / bonus(加成)
 const ROLE_ADJUST = {
+  "長中繼投手": [
+    { when: ["RP2", "RP345"], score: 61.8, type: "bonus", note: "★ 接替先發高機率以第 2 位投手登板，吃滿核心爆發 (61.8 點)！" },
+    { when: ["RP1"], score: 53.7, type: "soft", note: "⚠️ 第 8 局登板較常為第 3 位投手，第 2 位投手 +6 觸發率偏低 (折算 53.7 點)" },
+    { when: ["CP"], score: 49.2, type: "soft", note: "⚠️ 第 9 局登板極少為第 2 位投手，但常駐扣 9 與平手/落後加成仍達 49.2 點" },
+    { when: "starter", score: 47.4, type: "soft", note: "⚠️ 先發必為第 1 位投手，吃不到第 2 位投手 +6 (折算 47.4 點)" }
+  ],
   "終極王者": [
     { when: ["RP1", "CP"], score: 54.0, type: "bonus", note: "★ 第 8 局後登板完美吃滿雙重爆發 (54.0 點)！" },
     { when: ["RP2"], score: 36.0, type: "soft", note: "⚠️ 第 7~8 局跨局登板部分吃滿第 8 局爆發 (折算 36.0 點)" },
