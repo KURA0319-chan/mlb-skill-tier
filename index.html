@@ -136,7 +136,7 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(24
 </head>
 <body data-tab="ranking">
 <header class="top"><div class="top-in">
-  <div class="brand"><div class="logo">⚾</div><div><h1>勁旅對決・技能天梯</h1><p><span id="cnt-total">208</span> 招全技能核心有效點數與球卡畢業診斷</p></div></div>
+  <div class="brand"><div class="logo">⚾</div><div><h1>勁旅對決・技能天梯</h1><p><span id="cnt-total">210</span> 招全技能核心有效點數與球卡畢業診斷</p></div></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="ranking" aria-selected="true" onclick="switchTab('ranking')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>技能天梯</button>
     <button class="tab" role="tab" data-tab="evaluator" aria-selected="false" onclick="switchTab('evaluator')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m9 12 2 2 4-4"/></svg>球卡診斷</button>
@@ -156,9 +156,9 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(24
       </div>
     </div>
     <div class="chips" id="catChips">
-      <button class="chip on" data-cat="ALL">全部<small id="cnt-all">208</small></button>
+      <button class="chip on" data-cat="ALL">全部<small id="cnt-all">210</small></button>
       <button class="chip" data-cat="HOF">HOF 黑技<small id="cnt-hof">52</small></button>
-      <button class="chip" data-cat="Moment">Moment 綠技<small id="cnt-moment">50</small></button>
+      <button class="chip" data-cat="Moment">Moment 綠技<small id="cnt-moment">52</small></button>
       <button class="chip" data-cat="GENERAL">一般技能</button>
       <button class="chip" data-cat="Gold">黃金<small id="cnt-gold">77</small></button>
       <button class="chip" data-cat="Silver">白銀<small id="cnt-silver">9</small></button>
@@ -171,7 +171,7 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(24
         <option value="ALL">不限守位 (顯示滿載點數)</option>
         <optgroup label="野手守位"><option value="C">C 捕手</option><option value="1B">1B 一壘</option><option value="2B">2B 二壘</option><option value="3B">3B 三壘</option><option value="SS">SS 游擊</option><option value="LF">LF 左外野</option><option value="CF">CF 中外野</option><option value="RF">RF 右外野</option><option value="DH">DH 指定打擊</option></optgroup>
         <optgroup label="投手輪值"><option value="SP1">SP1 第 1 號先發</option><option value="SP2">SP2 第 2 號先發</option><option value="SP34">SP3~4 第 3、4 號先發</option><option value="SP5">SP5 第 5 號先發</option><option value="RP1">RP1 中繼 1 號 / 佈局投手 (第 8 局)</option><option value="RP2">RP2 中繼 2 號 / 勝利組 (第 7~8 局)</option><option value="RP345">RP3~5 中繼 3、4、5 號 / 長中繼與工具人</option><option value="CP">CP 終結者 (第 9 局)</option></optgroup></select></div>
-      <div class="f"><label>打序棒次</label><select id="batOrderFilter" onchange="renderRanking()"><option value="ALL">不限棒次</option><option value="1">第 1 棒</option><option value="2">第 2 棒</option><option value="3">第 3 棒</option><option value="4">第 4 棒</option><option value="5">第 5 棒</option><option value="6">第 6~9 棒</option></select></div>
+      <div class="f"><label>打序棒次</label><select id="batOrderFilter" onchange="renderRanking()"><option value="ALL">不限棒次</option><option value="1">第 1 棒</option><option value="2">第 2 棒</option><option value="3">第 3 棒</option><option value="4">第 4 棒</option><option value="5">第 5 棒</option><option value="6">第 6~8 棒</option><option value="9">第 9 棒</option></select></div>
       <div class="f"><label>技能等級</label><div class="seg" id="segLvlF" data-for="lvlFilter"></div><input type="hidden" id="lvlFilter" value="1.00"></div>
       <button type="button" class="reset" id="resetBtn" onclick="resetFilters()" hidden>↺ 重設所有篩選</button>
     </div>
@@ -291,10 +291,12 @@ const skillsDB = [
   { name: "火星塞", cat: "HOF", type: "投手", baseScore: 18.2, hardRuleText: "", softRecText: "⚠️前棒非三振時常駐僅 14.0 點 (三振後下棒 35.0 點)", posRule: "P_ALL", orderRule: "ANY", desc: "常駐降低打者力準 4，並依球威 2% 提升變化；前一名打者被三振時，下一棒打者力準額外 -7。若前棒為滾地或飛球出局則無法觸發額外扣防，連動條件嚴苛。" },
   { name: "蝴蝶球大師", cat: "HOF", type: "投手", baseScore: 21.2, hardRuleText: "🔴 球種陷阱：常駐倒扣球威4！", softRecText: "🚨投速球時僅 6.0 點且倒扣球威，極易挨轟", posRule: "P_ALL", orderRule: "ANY", desc: "常駐變化 +14，但倒扣自身球威 4；僅在投出變化球時降低打者力準選 9。排位賽 AI 配出速球時不僅 0 扣防還倒扣球威，極易挨轟，非蝴蝶球投手慎用。" },
 
-  // ==================== 3. Moment 專屬綠技 - 打者 (24招：範圍 12.6 ~ 61.2 點) ====================
+  // ==================== 3. Moment 專屬綠技 - 打者 (26招：範圍 12.6 ~ 61.2 點) ====================
   // --- Tier S+ (26.0 ~ 36.0 點) ---
   { name: "BORN TO HIT", cat: "Moment", type: "打者", baseScore: 61.2, posFallback: 40.8, hardRuleText: "🔴 硬性限定：DH (指定打擊)", softRecText: "DH 專屬滿載 61.2 點 (非DH為 40.8 點)", posRule: "DH_ONLY", orderRule: "ANY", desc: "力量＋準確高於跑壘＋守備時，常駐力準選 +12；以 DH 出賽時力準選額外 +6（合計暴增 +18）。指定打擊專屬的數值怪獸，實戰強度媲美 HOF 黑技。" },
   { name: "進攻領袖", cat: "Moment", type: "打者", baseScore: 54.3, hardRuleText: "", softRecText: "🟢 全位置/全棒次通用 (常駐扣威變10 + 前4打席爆發 54.3 點)", posRule: "ANY", orderRule: "ANY", desc: "常駐降低對手球威、變化 10；上場前 4 個打席力準選耐大幅提升。兼具頂級常駐扣防與前 4 打席高爆發，Moment 打者通用第一神技。" },
+  { name: "節奏破壞者", cat: "Moment", type: "打者", baseScore: 54.0, orderFallback: 26.0, hardRuleText: "🔴 硬性限定：第 1、9 棒", softRecText: "🟢 1/9 棒常駐力準選跑+13 (45.5 點) ＋ 在壘扣投手威變控10 (綜合 54.0 點 / 其他棒次 26.0 點)", posRule: "ANY", orderRule: "19", desc: "常駐力量、準確、選球、跑壘 +5；配置於第 1、9 棒時額外 +8（合計 +13）；作為跑者在壘期間降低對手投手球威、變化、控球各 10（可與其他技能重疊，不與同技重疊）。開路與掩護中心打線的頂級神技。" },
+  { name: "二壘搭檔", cat: "Moment", type: "打者", baseScore: 48.0, posFallback: 12.0, hardRuleText: "🔴 硬性限定：2B / SS (二壘手・游擊手)", softRecText: "🟢 2B/SS 單兵 42.6 點 ＋ 搭檔增幅 (加權 48.0 點，雙人皆裝備可疊加至力準守+12 / 非二游僅 12.0 點)", posRule: "2B_SS", orderRule: "ANY", desc: "常駐降低對手球威、變化 4；配置於 2B 或 SS 時，對手球威、變化額外再降 4（合計扣 8），且二壘搭檔（2B 與 SS）力量、準確、守備 +6，此加成效果可重疊。二游雙雙裝備時爆發力極為驚人。" },
   { name: "核心主導者", cat: "Moment", type: "打者", baseScore: 35.0, posFallback: 18.0, hardRuleText: "🔴 硬性限定：C / 2B / SS / CF (中線守位)", softRecText: "中線專屬常駐 35.0 點 (角落與DH僅 18.0 點)", posRule: "MID_ONLY", orderRule: "ANY", desc: "常駐降低對手球威、變化 6；以捕手、二壘、游擊、中外野（中線守位）出賽時，力準 +5、跑守 +10。中線四守位 100% 全程常駐的首選 T0 綠技。" },
 
   // --- Tier S (20.0 ~ 25.9 點) ---
@@ -513,6 +515,7 @@ const POS_RULES = {
   DH_ONLY:  { ok: p => p === "DH", okNote: "★ 符合 DH 專屬條件 (滿載點數)", badNote: "❌ 非 DH 失去專屬加成" },
   NO_DH:    { ok: p => p !== "DH", okNote: "★ 符合非 DH 野手條件", badNote: "❌ 放 DH 失去非DH力準加成" },
   "2B_ONLY":{ ok: p => p === "2B", okNote: "★ 符合 2B 專屬守位", badNote: "❌ 非 2B 損失守位力準加成" },
+  "2B_SS":  { ok: p => p === "2B" || p === "SS", okNote: "★ 符合 2B / SS 二游專屬守位 (滿載點數)", badNote: "❌ 非 2B / SS 僅剩常駐扣威變4" },
   CF_ONLY:  { ok: p => p === "CF", okNote: "★ 符合 CF 專屬守位 (滿載點數)", badNote: "❌ 非 CF 失去守位+10加成" },
   LF_RF:    { ok: p => p === "LF" || p === "RF", okNote: "★ 符合 LF/RF 專屬守位 (滿載點數)", badNote: "❌ 非 LF/RF 僅剩常駐點數" },
   MID_ONLY: { ok: p => MID_POSITIONS.includes(p), okNote: "★ 符合中線專屬守位", badNote: "❌ 非中線(C/2B/SS/CF)僅剩常駐扣防點數" },
@@ -600,7 +603,7 @@ const ROLE_ADJUST = {
 // ==================== 打序光環工具人 ====================
 const ORDER_ADJUST = {
   "打者化學效應": [
-    { when: ["6"], score: 44.3, type: "bonus", note: "★ 完美工具人棒次：單兵 29.3 點＋全隊光環加權達 44.3 點！" },
+    { when: ["6", "9"], score: 44.3, type: "bonus", note: "★ 完美工具人棒次：單兵 29.3 點＋全隊光環加權達 44.3 點！" },
     { when: ["3", "4"], score: 26.3, type: "soft", note: "⚠️ 單兵僅 29.3 點，建議移至 6~9 棒當光環工具人" }
   ]
 };
@@ -628,8 +631,11 @@ function applyAdjust(state, rules, key) {
 }
 
 function readableOrders(orderRule) {
-  // 資料庫的 6789 在介面上合併成「第 6~9 棒」，所以只列出 1~6
-  return orderRule.split("").filter(d => Number(d) <= 6).map(d => d === "6" ? "6~9" : d).join("/");
+  if (orderRule.includes("6789")) {
+    const pre = orderRule.replace("6789", "").split("");
+    return [...pre, "6~9"].join("/");
+  }
+  return orderRule.split("").join("/");
 }
 
 // ==================== 自訂特別組合分數 (localStorage 記憶) ====================
@@ -1098,7 +1104,7 @@ window.onload = function () {
   buildSeg('segLvlF', LEVELS, renderRanking);
   buildSeg('segCard', [{ v: "SIG", t: "一般卡" }, { v: "MOMENT", t: "Moment 卡" }, { v: "HOF", t: "HOF 名人堂卡" }], onPlayerConfigChange);
   buildSeg('segRole', [{ v: "打者", t: "打者" }, { v: "投手", t: "投手" }], onPlayerConfigChange);
-  buildSeg('segOrder', [1, 2, 3, 4, 5].map(n => ({ v: String(n), t: `${n} 棒` })).concat([{ v: "6", t: "6~9 棒" }]), evaluateCard);
+  buildSeg('segOrder', [1, 2, 3, 4, 5].map(n => ({ v: String(n), t: `${n} 棒` })).concat([{ v: "6", t: "6~8 棒" }, { v: "9", t: "9 棒" }]), evaluateCard);
   [1, 2, 3].forEach(n => buildSeg(`segLvl${n}`, LEVELS, evaluateCard));
   renderRanking();
   updateEvaluatorPools();
